@@ -1,13 +1,30 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-void main() {
-  //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-  // to see how IntelliJ IDEA suggests fixing it.
-  IO.println(String.format("Hello and welcome!"));
+import java.util.Scanner;
+public static void main(String[] args) {
+    Scanner scanner = new Scanner(System.in);
+    try {
+        System.out.print("Enter scores (comma-separated): ");
+        String input = scanner.nextLine();
 
-  for (int i = 1; i <= 5; i++) {
-    //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-    // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-    IO.println("i = " + i);
-  }
+        String[] scoreStrings = input.split(",");
+
+        int[] scores = new int[scoreStrings.length];
+
+        for (int i = 0; i < scoreStrings.length; i++) {
+            scores[i] = Integer.parseInt(scoreStrings[i].trim());
+        }
+
+        double average = StudentGrades.calculateAverage(scores);
+        System.out.println("Average score: " + average);
+
+    } catch (NumberFormatException e) {
+        System.out.println("Invalid input: Please enter a valid number for scores. "
+                + e.getMessage());
+    } catch (FailedSignificantlyException e) {
+        System.out.println("Significant Failure: " + e.getMessage());
+    } catch (IllegalArgumentException e) {
+        System.out.println("Error: " + e.getMessage());
+    } finally {
+        scanner.close();
+        System.out.println("Grade calculation process concluded.");
+    }
 }
